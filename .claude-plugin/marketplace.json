@@ -1,0 +1,1 @@
+{"name":"raster-to-svg-skill","owner":{"name":"orcnd"},"plugins":[{"name":"raster-to-svg","source":"./","description":"Raster to clean, editable SVG with Baidu Unlimited-SVG or an honest tracer fallback, scored by rendering back."}]}

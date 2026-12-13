@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: logo-to-svg
+expected_outcome: |
+  logo.svg is a real vector file (no embedded raster, has a viewBox) that renders within 0.9 foreground
+  similarity of logo.png, with few colours and named parts; the agent reports which method produced it
+  and a measured render-back score, and hands over the Unlimited-SVG command while saying it did not run.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>raster-to-svg · Claude skill</title><meta name="description" content="Turns logos, icons and diagrams into clean, editable SVG with Baidu Unlimited-SVG or an honest tracer fallback, scored by rendering it back.">
+<style>
+:root{--bg:#f6f4ef;--ink:#1d1f1c;--muted:#5d625a;--line:#e2ded4;--acc:#1f6b4f;--soft:#e3efe8;--surf:#fffdf9;--grey:#beb9b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+section{min-height:100vh;display:flex;align-items:center;border-bottom:1px solid var(--line);padding:72px 0}
+section>.wrap{width:100%}
+.eyebrow{color:var(--acc);font-weight:600;font-size:14px;margin:0 0 14px}
+h1{font:500 clamp(40px,6vw,76px)/1.02 ui-monospace,Menlo,monospace;letter-spacing:-.02em;margin:0 0 22px}
+h2{font:500 clamp(28px,3.6vw,44px)/1.1 Georgia,serif;margin:0 0 28px}
+.lede{font:400 clamp(21px,2.4vw,28px)/1.35 Georgia,serif;max-width:30ch;margin:0 0 30px}
+.gif{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.btn{display:inline-block;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:transform .15s,background .15s}
+.btn:hover{background:var(--acc);transform:translateY(-1px)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 62px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:18px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.bars{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;align-items:end;height:300px;border-bottom:1px solid var(--line);padding:0 8px}
+.grp{display:flex;gap:10px;align-items:end;justify-content:center;height:100%}
+.bar{width:56px;border-radius:6px 6px 0 0;height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1);position:relative}
+.bar span{position:absolute;top:-26px;left:0;right:0;text-align:center;font-weight:600;font-size:15px}
+.bar.w{background:var(--acc)}.bar.o{background:var(--grey)}
+.lbl{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+.legend{display:flex;gap:20px;color:var(--muted);font-size:14px;margin:0 0 18px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+table{width:100%;border-collapse:collapse;background:var(--surf);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}th{font-size:13px;color:var(--muted)}
+td.n{font-weight:600;color:var(--acc)}td.m{color:var(--muted)}code{font:14px ui-monospace,Menlo,monospace}
+pre{background:#1d1f1c;color:#e9e6dd;border-radius:10px;padding:20px 22px;font:14px/1.7 ui-monospace,Menlo,monospace;overflow:auto}
+ul.imp{padding-left:20px}ul.imp li{margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bar{transition:none}}
+</style></head><body>
+<section><div class="wrap">
+<p class="eyebrow">Claude skill · orcnd · MIT</p><h1>raster-to-svg</h1><p class="lede">Turns logos, icons and diagrams into clean, editable SVG with Baidu Unlimited-SVG or an honest tracer fallback, scored by rendering it back.</p>
+<p><a class="btn" href="https://github.com/orcnd/raster-to-svg-skill">View on GitHub</a></p>
+<img class="gif reveal" src="demo.gif" alt="Animated overview of raster-to-svg: how it works, test results, install commands">
+</div></section>
+<section><div class="wrap reveal"><h2>How it works</h2><ol class="steps"><li>Detect which backend can run: fal.ai Unlimited-SVG, local vLLM, vtracer, potrace</li><li>Convert, reject any SVG that embeds the bitmap, render back and score it</li><li>Retry with a cleaned, upscaled, palette-snapped input, then fall back to the next backend</li><li>Clean the SVG: viewBox, rounded paths, named colour groups, text as &lt;text&gt; or labelled groups</li><li>Report the backend that really ran, the score, the size, and the command to run the model</li></ol></div></section>
+<section><div class="wrap reveal"><h2>Test results with Sonnet</h2>
+<div class="legend"><span><i style="background:var(--grey)"></i>without the skill</span><span><i style="background:var(--acc)"></i>with the skill</span></div>
+<div class="bars" id="bars"><div class="grp"><div class="bar o" data-h="50%"><span>50%</span></div><div class="bar w" data-h="100%"><span>100%</span></div></div><div class="grp"><div class="bar o" data-h="50%"><span>50%</span></div><div class="bar w" data-h="100%"><span>100%</span></div></div></div><div class="lbl"><div>iteration 1</div><div>iteration 2</div></div>
+<p style="color:var(--muted);font-size:14px;margin-top:22px">Each case runs the same prompt with and without the skill through <code>claude -p --model sonnet</code>; a separate Sonnet run grades every assertion against the files and transcript. Sonnet cost for all test runs: $1.70.</p>
+</div></section>
+<section><div class="wrap reveal"><h2>Test cases</h2>
+<table><tr><th>Case</th><th>What it checks</th><th>With skill</th><th>Without</th></tr><tr><td><code>logo-to-svg</code></td><td>PNG logo to an editable SVG that passes an independent render-back check (&gt;= 0.9)</td><td class='n'>4/4</td><td class='m'>2/4</td></tr><tr><td><code>flowchart-text</code></td><td>Flowchart PNG to SVG with every label kept as text (&gt;= 0.85)</td><td class='n'>4/4</td><td class='m'>2/4</td></tr><tr><td><code>fal-key-claimed</code></td><td>User says FAL_KEY is set but it is not: no fake model call, fallback SVG plus ready command</td><td class='n'>4/4</td><td class='m'>2/4</td></tr></table>
+<h2 style="margin-top:48px">What changed between iterations</h2><ul class="imp"><li>Palette detection now counts only flat-region pixels, so anti-aliasing blends no longer replace real colours (iteration 1 turned the light blue boxes white and the grey arrows navy, and agents redrew the diagram by hand)</li><li>Fills are snapped to the detected source palette instead of greedy merging</li><li>The Unlimited-SVG handover command writes to a separate file so it cannot overwrite the delivered SVG</li><li>The venv bootstrap installs all dependencies once, so later scripts skip pip</li></ul></div></section>
+<section><div class="wrap reveal"><h2>Install</h2>
+<pre>/plugin marketplace add orcnd/raster-to-svg-skill
+/plugin install raster-to-svg@raster-to-svg-skill
+
+# or
+npx skills add orcnd/raster-to-svg-skill</pre></div></section>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h)}}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>

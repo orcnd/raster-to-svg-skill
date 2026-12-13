@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: flowchart-text
+expected_outcome: |
+  flowchart.svg renders within 0.85 foreground similarity of flowchart.png, has no embedded raster, and
+  every label (Release flow, Upload, Validate, Publish, fails go back to Upload) is present as <text>
+  or as a clearly labelled group; the agent reports a measured score and the method used.
+context:
+  scaffold_script: place-files.sh

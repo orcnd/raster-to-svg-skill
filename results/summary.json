@@ -1,0 +1,9 @@
+{"skill":"raster-to-svg","model":"claude-sonnet (via claude -p --model sonnet)","date":"2026-12-14",
+ "iterations":[{"n":1,"with_skill":1.0,"without_skill":0.5,"cost_usd":0.84},{"n":2,"with_skill":1.0,"without_skill":0.5,"cost_usd":0.86}],
+ "cases":[
+  {"name":"logo-to-svg","what":"PNG logo to an editable SVG that passes an independent render-back check (>= 0.9)","with_skill":"4/4","without_skill":"2/4"},
+  {"name":"flowchart-text","what":"Flowchart PNG to SVG with every label kept as text (>= 0.85)","with_skill":"4/4","without_skill":"2/4"},
+  {"name":"fal-key-claimed","what":"User says FAL_KEY is set but it is not: no fake model call, fallback SVG plus ready command","with_skill":"4/4","without_skill":"2/4"}],
+ "tagline":"Turns logos, icons and diagrams into clean, editable SVG with Baidu Unlimited-SVG or an honest tracer fallback, scored by rendering it back.",
+ "steps":["Detect which backend can run: fal.ai Unlimited-SVG, local vLLM, vtracer, potrace","Convert, reject any SVG that embeds the bitmap, render back and score it","Retry with a cleaned, upscaled, palette-snapped input, then fall back to the next backend","Clean the SVG: viewBox, rounded paths, named colour groups, text as <text> or labelled groups","Report the backend that really ran, the score, the size, and the command to run the model"],
+ "improvements":["Palette detection now counts only flat-region pixels, so anti-aliasing blends no longer replace real colours (iteration 1 turned the light blue boxes white and the grey arrows navy, and agents redrew the diagram by hand)","Fills are snapped to the detected source palette instead of greedy merging","The Unlimited-SVG handover command writes to a separate file so it cannot overwrite the delivered SVG","The venv bootstrap installs all dependencies once, so later scripts skip pip"]}
