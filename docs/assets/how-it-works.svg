@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="One convert.py run: try fal.ai Unlimited-SVG, then local vLLM, then vtracer, then potrace. Every attempt is checked for embedded raster, cleaned, rendered back and scored, and linted. Below the threshold it retries with a cleaned input, then moves to the next backend. The report names the backend that really ran.">
+<style>text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}</style>
+<rect width="1280" height="520" rx="22" fill="#fbf3e6" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="40" y="54" font-size="22" font-weight="700" fill="#2b1d14" text-anchor="start">One convert.py run</text>
+<text x="40" y="80" font-size="15" font-weight="400" fill="#7a6555" text-anchor="start">The first backend that can run makes an attempt. Every attempt is measured.</text>
+<text x="40" y="124" font-size="16" font-weight="700" fill="#2b1d14" text-anchor="start">1  Pick a backend</text>
+<text x="440" y="124" font-size="16" font-weight="700" fill="#2b1d14" text-anchor="start">2  Check every attempt</text>
+<text x="940" y="124" font-size="16" font-weight="700" fill="#2b1d14" text-anchor="start">3  Report</text>
+<rect x="40" y="144" width="320" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<rect x="40" y="144" width="8" height="58" rx="4" fill="#c8441c"/>
+<text x="64" y="169" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">fal.ai Unlimited-SVG</text>
+<text x="64" y="189" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">needs FAL_KEY</text>
+<path d="M200 202 V214" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M195 210 L200 216 L205 210 Z" fill="#7a6555"/>
+<rect x="40" y="216" width="320" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<rect x="40" y="216" width="8" height="58" rx="4" fill="#c8441c"/>
+<text x="64" y="241" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">local vLLM Unlimited-SVG</text>
+<text x="64" y="261" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">needs an NVIDIA GPU</text>
+<path d="M200 274 V286" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M195 282 L200 288 L205 282 Z" fill="#7a6555"/>
+<rect x="40" y="288" width="320" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<rect x="40" y="288" width="8" height="58" rx="4" fill="#7a6555"/>
+<text x="64" y="313" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">vtracer</text>
+<text x="64" y="333" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">tracer, installed at run time</text>
+<path d="M200 346 V358" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M195 354 L200 360 L205 354 Z" fill="#7a6555"/>
+<rect x="40" y="360" width="320" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<rect x="40" y="360" width="8" height="58" rx="4" fill="#7a6555"/>
+<text x="64" y="385" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">potrace</text>
+<text x="64" y="405" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">only if already installed</text>
+<rect x="40" y="440" width="12" height="12" rx="3" fill="#c8441c"/><text x="58" y="450" font-size="13" font-weight="700" fill="#c8441c" text-anchor="start">model</text>
+<rect x="120" y="440" width="12" height="12" rx="3" fill="#7a6555"/><text x="138" y="450" font-size="13" font-weight="700" fill="#7a6555" text-anchor="start">tracer</text>
+
+<rect x="440" y="144" width="400" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="462" y="169" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">Embedded raster?</text>
+<text x="462" y="189" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">&lt;image&gt;, base64: attempt discarded</text>
+<path d="M640 202 V214" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M635 210 L640 216 L645 210 Z" fill="#7a6555"/>
+<rect x="440" y="216" width="400" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="462" y="241" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">Clean</text>
+<text x="462" y="261" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">svg_clean.py: viewBox, rounding, colour groups</text>
+<path d="M640 274 V286" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M635 282 L640 288 L645 282 Z" fill="#7a6555"/>
+<rect x="440" y="288" width="400" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="462" y="313" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">Render back and score</text>
+<text x="462" y="333" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">svg_similarity.py, 0 to 1</text>
+<path d="M640 346 V358" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M635 354 L640 360 L645 354 Z" fill="#7a6555"/>
+<rect x="440" y="360" width="400" height="58" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="462" y="385" font-size="16" font-weight="600" fill="#2b1d14" text-anchor="start">Lint</text>
+<text x="462" y="405" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">svg_lint.py: raster, viewBox, node count</text>
+<path d="M360 173 H430" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M428 167 L440 173 L428 179 Z" fill="#7a6555"/>
+<path d="M440 390 H400 V196 H372" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M374 190 L362 196 L374 202 Z" fill="#7a6555"/>
+<text x="452" y="450" font-size="14" font-weight="600" fill="#c8441c" text-anchor="start">Below threshold: retry with a cleaned input,</text>
+<text x="452" y="470" font-size="14" font-weight="600" fill="#c8441c" text-anchor="start">then fall to the next backend.</text>
+<text x="452" y="496" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">Thresholds: logo and icon 0.90, diagram 0.85, UI 0.80</text>
+<path d="M840 389 H930" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M928 383 L940 389 L928 395 Z" fill="#7a6555"/>
+<rect x="940" y="144" width="300" height="290" rx="10" fill="#fffaf2" stroke="#2b1d14" stroke-width="1.5"/>
+<text x="962" y="176" font-size="15" font-weight="700" fill="#2b1d14" text-anchor="start" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">OUT.report.json</text>
+<text x="962" y="212" font-size="14" font-weight="400" fill="#2b1d14" text-anchor="start">BACKEND that really ran</text>
+<text x="962" y="242" font-size="14" font-weight="400" fill="#2b1d14" text-anchor="start">every attempt's score</text>
+<text x="962" y="272" font-size="14" font-weight="400" fill="#2b1d14" text-anchor="start">bytes, paths, nodes, colours</text>
+<text x="962" y="302" font-size="14" font-weight="400" fill="#2b1d14" text-anchor="start">text groups: text-1, text-2 ...</text>
+<text x="962" y="332" font-size="14" font-weight="600" fill="#c8441c" text-anchor="start">if the model did not run: why,</text>
+<text x="962" y="362" font-size="14" font-weight="600" fill="#c8441c" text-anchor="start">and OUT.unlimited-svg.sh</text>
+</svg>

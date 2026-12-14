@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="raster-to-svg logo">
+<rect width="128" height="128" rx="28" fill="#2b1d14"/>
+<rect x="26" y="46" width="16" height="16" rx="2.5" fill="#d3c2ae"/>
+<rect x="26" y="66" width="16" height="16" rx="2.5" fill="#d3c2ae"/>
+<rect x="46" y="26" width="16" height="16" rx="2.5" fill="#d3c2ae"/>
+<rect x="46" y="46" width="16" height="16" rx="2.5" fill="#d3c2ae"/>
+<rect x="46" y="66" width="16" height="16" rx="2.5" fill="#d3c2ae"/>
+<rect x="46" y="86" width="16" height="16" rx="2.5" fill="#d3c2ae"/>
+<path d="M66 24 A40 40 0 0 1 66 104 Z" fill="#c8441c"/>
+<path d="M34 24 H94" stroke="#fbf3e6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="34" cy="24" r="7" fill="#fbf3e6"/><circle cx="94" cy="24" r="7" fill="#fbf3e6"/>
+<rect x="57" y="17" width="14" height="14" rx="2" fill="#2b1d14" stroke="#fbf3e6" stroke-width="4"/>
+</svg>

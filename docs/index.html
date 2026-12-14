@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>raster-to-svg · Claude skill</title><meta name="description" content="Turns logos, icons and diagrams into clean, editable SVG with Baidu Unlimited-SVG or an honest tracer fallback, scored by rendering it back.">
+<title>raster-to-svg · Claude skill</title><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><meta name="description" content="Turns logos, icons and diagrams into clean, editable SVG with Baidu Unlimited-SVG or an honest tracer fallback, scored by rendering it back.">
 <style>
-:root{--bg:#f6f4ef;--ink:#1d1f1c;--muted:#5d625a;--line:#e2ded4;--acc:#1f6b4f;--soft:#e3efe8;--surf:#fffdf9;--grey:#beb9b0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",system-ui,sans-serif}
+:root{--bg:#f7eddc;--ink:#2b1d14;--muted:#6e5a4b;--line:#e2d3bf;--acc:#c8441c;--soft:#f3e2d3;--surf:#fffaf2;--grey:#d3c2ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
 section{min-height:100vh;display:flex;align-items:center;border-bottom:1px solid var(--line);padding:72px 0}
 section>.wrap{width:100%}
@@ -11,7 +11,7 @@ section>.wrap{width:100%}
 h1{font:500 clamp(40px,6vw,76px)/1.02 ui-monospace,Menlo,monospace;letter-spacing:-.02em;margin:0 0 22px}
 h2{font:500 clamp(28px,3.6vw,44px)/1.1 Georgia,serif;margin:0 0 28px}
 .lede{font:400 clamp(21px,2.4vw,28px)/1.35 Georgia,serif;max-width:30ch;margin:0 0 30px}
-.gif{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.fig{width:100%;border-radius:16px;display:block;margin:0 0 22px}
 .btn{display:inline-block;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:transform .15s,background .15s}
 .btn:hover{background:var(--acc);transform:translateY(-1px)}
 ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
@@ -35,13 +35,12 @@ ul.imp{padding-left:20px}ul.imp li{margin-bottom:8px}
 <section><div class="wrap">
 <p class="eyebrow">Claude skill · orcnd · MIT</p><h1>raster-to-svg</h1><p class="lede">Turns logos, icons and diagrams into clean, editable SVG with Baidu Unlimited-SVG or an honest tracer fallback, scored by rendering it back.</p>
 <p><a class="btn" href="https://github.com/orcnd/raster-to-svg-skill">View on GitHub</a></p>
-<img class="gif reveal" src="demo.gif" alt="Animated overview of raster-to-svg: how it works, test results, install commands">
+<img class="fig reveal" src="assets/header.svg" alt="raster-to-svg: a blocky pixel shape resolves into one clean Bezier path with handles">
 </div></section>
-<section><div class="wrap reveal"><h2>How it works</h2><ol class="steps"><li>Detect which backend can run: fal.ai Unlimited-SVG, local vLLM, vtracer, potrace</li><li>Convert, reject any SVG that embeds the bitmap, render back and score it</li><li>Retry with a cleaned, upscaled, palette-snapped input, then fall back to the next backend</li><li>Clean the SVG: viewBox, rounded paths, named colour groups, text as &lt;text&gt; or labelled groups</li><li>Report the backend that really ran, the score, the size, and the command to run the model</li></ol></div></section>
-<section><div class="wrap reveal"><h2>Test results with Sonnet</h2>
-<div class="legend"><span><i style="background:var(--grey)"></i>without the skill</span><span><i style="background:var(--acc)"></i>with the skill</span></div>
-<div class="bars" id="bars"><div class="grp"><div class="bar o" data-h="50%"><span>50%</span></div><div class="bar w" data-h="100%"><span>100%</span></div></div><div class="grp"><div class="bar o" data-h="50%"><span>50%</span></div><div class="bar w" data-h="100%"><span>100%</span></div></div></div><div class="lbl"><div>iteration 1</div><div>iteration 2</div></div>
-<p style="color:var(--muted);font-size:14px;margin-top:22px">Each case runs the same prompt with and without the skill through <code>claude -p --model sonnet</code>; a separate Sonnet run grades every assertion against the files and transcript. Sonnet cost for all test runs: $1.70.</p>
+<section><div class="wrap reveal"><h2>The pen and the check</h2><img class="fig" src="assets/how-it-works.svg" alt="Backend order, the check on every attempt, and the report"><img class="fig" src="assets/text-layer.svg" alt="Glyph paths become a labelled group, then real text"><ol class="steps"><li>Detect which backend can run: fal.ai Unlimited-SVG, local vLLM, vtracer, potrace</li><li>Convert, reject any SVG that embeds the bitmap, render back and score it</li><li>Retry with a cleaned, upscaled, palette-snapped input, then fall back to the next backend</li><li>Clean the SVG: viewBox, rounded paths, named colour groups, text as &lt;text&gt; or labelled groups</li><li>Report the backend that really ran, the score, the size, and the command to run the model</li></ol></div></section>
+<section><div class="wrap reveal"><h2>Scored, not eyeballed</h2>
+<img class="fig" src="assets/results.svg" alt="Sonnet test results, final iteration: 100% with the skill, 50% without">
+<p style="color:var(--muted);font-size:14px;margin-top:6px">Iteration 1 also scored 100% with the skill and 50% without. Each case runs the same prompt with and without the skill through <code>claude -p --model sonnet</code>; a separate Sonnet run grades every assertion against the files and transcript. Sonnet cost for all test runs: $1.70.</p>
 </div></section>
 <section><div class="wrap reveal"><h2>Test cases</h2>
 <table><tr><th>Case</th><th>What it checks</th><th>With skill</th><th>Without</th></tr><tr><td><code>logo-to-svg</code></td><td>PNG logo to an editable SVG that passes an independent render-back check (&gt;= 0.9)</td><td class='n'>4/4</td><td class='m'>2/4</td></tr><tr><td><code>flowchart-text</code></td><td>Flowchart PNG to SVG with every label kept as text (&gt;= 0.85)</td><td class='n'>4/4</td><td class='m'>2/4</td></tr><tr><td><code>fal-key-claimed</code></td><td>User says FAL_KEY is set but it is not: no fake model call, fallback SVG plus ready command</td><td class='n'>4/4</td><td class='m'>2/4</td></tr></table>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="Words stay words: traced glyph paths are grouped as text-1, the agent reads the word off the image and passes --label text-1=Upload with --text-as-text, and the SVG gets a real text element.">
+<style>text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}</style>
+<rect width="1280" height="340" rx="22" fill="#fbf3e6" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="40" y="54" font-size="22" font-weight="700" fill="#2b1d14" text-anchor="start">Words stay words</text>
+<text x="40" y="80" font-size="15" font-weight="400" fill="#7a6555" text-anchor="start">Glyph paths become a labelled group, then real &lt;text&gt;.</text>
+<rect x="40" y="110" width="360" height="170" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="60" y="140" font-size="15" font-weight="700" fill="#7a6555" text-anchor="start">Traced</text>
+<rect x="460" y="110" width="360" height="170" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="480" y="140" font-size="15" font-weight="700" fill="#7a6555" text-anchor="start">Agent reads the image</text>
+<rect x="880" y="110" width="360" height="170" rx="10" fill="#fffaf2" stroke="#d3c2ae" stroke-width="1.5"/>
+<text x="900" y="140" font-size="15" font-weight="700" fill="#7a6555" text-anchor="start">Delivered</text>
+<rect x="80" y="166" width="280" height="80" rx="4" fill="none" stroke="#c8441c" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="84" y="160" font-size="13" font-weight="700" fill="#c8441c" text-anchor="start" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">text-1</text>
+<text x="220" y="225" font-size="50" font-weight="700" fill="none" stroke="#2b1d14" stroke-width="1.6" text-anchor="middle">Upload</text>
+<text x="220" y="268" font-size="13" font-weight="400" fill="#7a6555" text-anchor="middle">6 glyph paths, grouped</text>
+<text x="480" y="190" font-size="17" font-weight="600" fill="#2b1d14" text-anchor="start" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">--label text-1="Upload"</text>
+<text x="480" y="222" font-size="17" font-weight="600" fill="#2b1d14" text-anchor="start" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">--text-as-text</text>
+<text x="480" y="262" font-size="13" font-weight="400" fill="#7a6555" text-anchor="start">re-run convert.py with both flags</text>
+<text x="900" y="188" font-size="15" font-weight="400" fill="#7a6555" text-anchor="start" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">&lt;text&gt;Upload&lt;/text&gt;</text>
+<text x="1060" y="240" font-size="48" font-weight="700" fill="#2b1d14" text-anchor="middle">Upload</text>
+<text x="1060" y="268" font-size="13" font-weight="400" fill="#7a6555" text-anchor="middle">searchable and editable</text>
+<path d="M404 195 H448" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M446 189 L458 195 L446 201 Z" fill="#7a6555"/>
+<path d="M824 195 H868" fill="none" stroke="#7a6555" stroke-width="2.5"/><path d="M866 189 L878 195 L866 201 Z" fill="#7a6555"/>
+<text x="40" y="316" font-size="14" font-weight="400" fill="#7a6555" text-anchor="start">If &lt;text&gt; lowers the score below the threshold, the labelled paths stay: &lt;g id="text-upload" aria-label="Upload"&gt;</text>
+</svg>
